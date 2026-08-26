@@ -21,3 +21,13 @@ stages:
             backendAzureRmStorageAccountName: 'statestorage88888'
             backendAzureRmContainerName: 'statecontainer'
             backendAzureRmKey: 'dev_terraform.tfstate'
+
+        - task: DownloadSecureFile@1
+          name: tfvars
+          inputs:
+            secureFile: 'terraform.tfvars'
+        - task: Bash@3
+          inputs:
+            targetType: 'inline'
+            script: cp "$(tfvars.securityFilePath)" "$(System.DefaultWorkingDirectory)/env/dev/"
+        
