@@ -1,0 +1,23 @@
+trigger:
+  - main
+
+pool: asr
+
+stages:
+  - stage: 
+    jobs:
+      - job: install_terraform
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/env/dev'
+            backendServiceArm: 'svc_test'
+            backendAzureRmResourceGroupName: 'back-state'
+            backendAzureRmStorageAccountName: 'statestorage88888'
+            backendAzureRmContainerName: 'statecontainer'
+            backendAzureRmKey: 'dev_terraform.tfstate'
