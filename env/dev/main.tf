@@ -48,13 +48,13 @@ module "vm" {
 #   source     = "../../module/09_bastion"
 #   bastion = var.bastion
 # }
-# module "lb" {
-#   depends_on = [module.nic , module.pip , module.vm]
-#   source     = "../../module/11_lb"
-#   lb = var.lb
-#   nic_ids = module.nic.nic_ids
-#   nic_ip_configuration_names = module.nic.nic_ip_configuration_names
-# }
+module "lb" {
+  depends_on = [module.nic , module.pip , module.vm]
+  source     = "../../module/11_lb"
+  lb = var.lb
+  nic_ids = module.nic.nic_ids
+  nic_ip_configuration_names = module.nic.nic_ip_configuration_names
+}
 
 # module "appgw" {
 #   depends_on = [module.nic , module.pip,module.vm]
@@ -62,11 +62,11 @@ module "vm" {
 #   appgw = var.appgw
 #    nic_private_ips = module.nic.nic_private_ips
 # }
-# module "vnet_peering" {
-#   depends_on = [module.vnet]
-#   source     = "../../module/17_vnet_peering"
-#   vnet_peering= var.vnet_peering
-# }
+module "vnet_peering" {
+  depends_on = [module.vnet]
+  source     = "../../module/17_vnet_peering"
+  vnet_peering= var.vnet_peering
+}
 module "keyvault" {
 
   depends_on = [module.rg]
